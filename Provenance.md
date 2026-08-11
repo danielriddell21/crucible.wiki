@@ -16,7 +16,8 @@ consolidated* below).
 | `geom` | vivarium `internal/geom/vec2.go`; the `Vec2`/`Coord`/`Room` types and clamp helpers repeated in pandemonium, nemesis, and hegemony | â€” |
 | `hud` | pandemonium `internal/hud/overlay.go` and nemesis `internal/hud/overlay.go` (byte-identical) | â€” |
 | `canvas` | nemesis `internal/gui/canvas.go` (pandemonium composes menus in its renderer the same way) | game-specific screens drawn on it |
-| `menu` | nemesis `internal/gui/menu.go` + `menuflow.go`; pandemonium `internal/gui/menu.go` | the actual title/pause/settings menus, wired as `menu.Item` values |
+| `menu` | nemesis `internal/gui/menu.go` + `menuflow.go`; pandemonium `internal/gui/menu.go`. Made display-free when autobahn needed the model behind raylib | the actual title/pause/settings menus, wired as `menu.Item` values |
+| `menu/ebiteninput` | the Ebiten key polling lifted out of `menu` in that split, so the model stayed usable by any front-end and Ebiten callers kept the same bindings | which keys each app binds |
 | `store` | nemesis `internal/gui/settings.go` + `records.go`; pandemonium `internal/gui/settings.go` + `records.go` (load/save/path plumbing) | the `Settings`/`Records` structs, their clamping and summaries |
 | `status` | pandemonium `internal/status/source.go` (`Line`, `Source` contract) | the cue vocabulary, band policy, and scripted tables |
 | `narrate` | pandemonium `internal/phrasing/phrasing.go` | `personas.json`, the cueâ†’event/data mapping |
