@@ -35,6 +35,9 @@ consolidated* below).
 | `keymap` | galapagos `Keymap []string` + `drawKeymap`; vivarium's two hard-coded overlay hint lines; rubix `segments` + `wrapHelp`; gambit's `hints` bar â€” the shared "key: action" control-bar layout (format, wrap, bottom-anchored stacking), kept display-free via a caller-supplied width measure | which keys each app binds and what they do |
 | `window` | the `SetWindowSize`/`SetWindowTitle`/`SetWindowResizingMode` setup every app's `gui` package repeated, unified so every window is resizable with the same policy (imports Ebiten, like `menu`/`camera`) | each app's title and computed size |
 | `demo` | the shared mechanics of nemesis's and pandemonium's `tools/demogen`: the capture loop (`Clip`), the contact-sheet tiling behind `stationsMontage` and the stills grids (`Montage`), and pandemonium's `demoPalette` brightness fan-out (`Ramp`) | every clip's content â€” which levels, staging, bot inputs, palette colours and crops each game shows off |
+| `spatial` | vivarium `internal/sim/grid.go` (the toroidal bucket grid) and the open-plane grid autobahn's endless city needs | what each grid holds, and the cell size, which is tuned per world |
+| `netplay` | autobahn `internal/netplay` — host/join, gob framing, snapshot cadence — made generic over the snapshot and input types | the snapshot and input types themselves, and anything both ends can derive from a seed |
+| `pinhole` | the perspective camera model behind autobahn `internal/vision.Camera`, generalised into forward projection and inverse ground ranging; completes the family's camera set alongside `view` and `raycast` | the detection classes and the pixel scanner, which are autobahn's own perception vocabulary |
 
 ## Deliberately not consolidated
 
